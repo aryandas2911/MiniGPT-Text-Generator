@@ -19,7 +19,9 @@ This project implements a **Bigram Language Model** - a simple neural network th
 ```
 MiniGPT Text Generator/
 ├── MiniGPT Text Generator.ipynb  # Main Jupyter notebook with implementation
+├── bigram.py                      # Standalone PyTorch script for bigram model
 ├── input.txt                      # Tiny Shakespeare dataset (~1.1M chars)
+├── requirements.txt               # Python dependencies
 └── README.md                      # This file
 ```
 
@@ -41,16 +43,22 @@ A simple neural network with an embedding table that predicts the next character
 - Embedding Dimension: 65 (vocab_size = embed_dim for bigram)
 - Parameters: ~4,225 (65 × 65 embedding table)
 - Context Length: 8 characters (block_size)
-- Batch Size: 4
+- Batch Size: 32
+
+### Standalone Script (`bigram.py`)
+A standalone PyTorch script that implements the bigram model with a complete training loop including evaluation, loss estimation, and text generation.
 
 ## Training Details
 
 | Hyperparameter | Value |
 |----------------|-------|
-| Batch Size | 4 |
+| Batch Size | 32 |
 | Block Size (Context) | 8 |
 | Vocabulary Size | 65 |
-| Learning Rate | 1e-3 (default Adam) |
+| Learning Rate | 1e-2 |
+| Max Iterations | 3000 |
+| Eval Interval | 300 |
+| Eval Iterations | 200 |
 | Optimizer | AdamW |
 | Loss Function | Cross Entropy |
 | Device | CUDA (T4 GPU in Colab) |
@@ -58,15 +66,20 @@ A simple neural network with an embedding table that predicts the next character
 ## Installation
 
 ```bash
-# Clone or download the notebook
+# Clone or download the repository
 git clone https://github.com/aryandas2911/MiniGPT-Text-Generator.git
 cd MiniGPT-Text-Generator
 
 # Install dependencies
+pip install -r requirements.txt
+# or
 pip install torch
 
 # Run the notebook
 jupyter notebook "MiniGPT Text Generator.ipynb"
+
+# Or run the standalone script
+python bigram.py
 ```
 
 Or run in **Google Colab** (recommended for GPU):
@@ -78,7 +91,7 @@ Or run in **Google Colab** (recommended for GPU):
 
 ### Training
 
-The notebook trains the model automatically with a standard training loop iterating over batches, computing cross-entropy loss, and updating parameters via AdamW optimizer.
+The notebook and standalone script (`bigram.py`) train the model with a standard training loop iterating over batches, computing cross-entropy loss, and updating parameters via AdamW optimizer. Periodic evaluation on train/validation sets estimates loss every `eval_interval` iterations.
 
 ### Text Generation
 
@@ -114,7 +127,30 @@ Batches are constructed by randomly sampling starting indices from the training 
 
 The bigram model generates character-level text that captures basic character-level statistics but lacks coherent long-range structure (as expected for a bigram model). Sample outputs show character frequency patterns but limited semantic coherence.
 
-## Future Improvements
+### Example Output (after training)
+
+```
+First Citizen:
+Before we proceed any further, hear me speak.
+
+All:
+Speak, speak.
+
+First Citizen:
+You are all resolved rather to die than to famish?
+...
+```
+
+## Standalone Script (`bigram.py`)
+
+The `bigram.py` file provides a complete, self-contained PyTorch implementation with:
+- Complete data loading and preprocessing
+- BigramLanguageModel with embedding table
+- Training loop with periodic evaluation
+- Loss estimation on train/val splits
+- Text generation from the trained model
+
+Run with: `python bigram.py`
 
 - [ ] Upgrade to **Transformer architecture** (multi-head attention)
 - [ ] Add **positional embeddings**
