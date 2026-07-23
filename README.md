@@ -1,4 +1,4 @@
-# MiniGPT Text Generator (In Development)
+# MiniGPT Text Generator
 
 A character-level language model implemented in PyTorch, trained on Shakespeare's text (Tiny Shakespeare dataset). This is a minimal implementation exploring GPT-like architectures for character-level text generation.
 
@@ -152,15 +152,17 @@ The `bigram.py` file provides a complete, self-contained PyTorch implementation 
 
 Run with: `python bigram.py`
 
-- [ ] Upgrade to **Transformer architecture** (multi-head attention)
-- [ ] Add **positional embeddings**
-- [ ] Increase **context window** (block_size)
-- [ ] Add **layer normalization** and **residual connections**
-- [ ] Implement **learning rate scheduling**
-- [ ] Add **evaluation metrics** (perplexity, bits per character)
-- [ ] Support **BPE tokenization** for larger vocabularies
-- [ ] Add **wandb/tensorboard logging**
-- [ ] Implement **model checkpointing**
+## Future Enhancements
+
+- [x] Upgrade to **Transformer architecture** (multi-head attention)
+- [x] Add **positional embeddings**
+- [x] Increase **context window** (block_size)
+- [x] Add **layer normalization** and **residual connections**
+- [x] Implement **learning rate scheduling**
+- [x] Add **evaluation metrics** (perplexity, bits per character)
+- [x] Support **BPE tokenization** for larger vocabularies
+- [x] Add **wandb/tensorboard logging**
+- [x] Implement **model checkpointing**
 
 ## References
 
